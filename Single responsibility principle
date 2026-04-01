@@ -1,0 +1,66 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Product{
+     public:
+        string name;
+       int price;
+       Product(string nm, int prc){
+            name=nm; 
+            price=prc;
+       }
+};
+class Shoppingcart{
+     private:
+        vector<Product*> vec;
+      public:
+        void addproduct(Product*p){
+             vec.push_back(p);
+        }
+       vector<Product*> getproduct(){
+             return vec;
+        }
+        int calctotalcost(){
+              int total=0;
+                 for(auto x:vec){
+                   total+=x->price;
+                 }
+              return total;
+        }
+};
+class Shoppingcartprinter{
+     private:
+       Shoppingcart*cart;
+     public:
+       Shoppingcartprinter(Shoppingcart*cart){
+           this->cart=cart;
+       }
+       void printInvoice(){
+           for(auto x:cart->getproduct()){
+                cout<<x->name<<" "<<x->price<<endl;
+           }
+           cout<<"Toatl $"<<" "<<cart->calctotalcost()<<endl;
+       }
+};
+class shoppingcartstorage{
+      private:
+       Shoppingcart*cart;
+       public:
+        shoppingcartstorage(Shoppingcart*cart){
+           this->cart=cart;
+       }
+       void savetodb(){
+         cout<<"saving shopping cart into database...";
+       }
+};
+
+int main() 
+{
+    Shoppingcart *cart=new Shoppingcart();
+    cart->addproduct(new Product("Laptop", 1500));
+    cart->addproduct(new Product("mouse", 1000));
+    Shoppingcartprinter*printer=new Shoppingcartprinter(cart);
+       printer->printInvoice();
+    shoppingcartstorage*db=new shoppingcartstorage(cart);
+    db->savetodb();
+}
